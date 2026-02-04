@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibidh Bhandara | Thumbnail Designer</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+ --accent:#00ff6a;
+ --bg:#0b0b0b;
+ --card:#121212;
+}
+
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{background:var(--bg);color:#fff;line-height:1.6;overflow-x:hidden;}
+
+/* Section common */
+section{padding:40px 15px;position:relative;}
+h2{text-align:center;margin-bottom:20px;font-size:26px;}
+.container{max-width:1100px;margin:0 auto;width:100%;padding:0 15px;}
+
+/* Hero - Responsive */
+.hero{
+ min-height:auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ padding:50px 15px 40px;
+}
+.hero-inner{position:relative; z-index:1; max-width:90%;}
+
+/* Profile */
+.profile{
+ width:140px;
+ height:140px;
+ margin:0 auto 20px;
+ border-radius:50%;
+ position:relative;
+}
+.profile::before{
+ content:"";
+ position:absolute;
+ inset:-5px;
+ border-radius:50%;
+ background:conic-gradient(var(--accent),transparent,var(--accent));
+ animation:spin 3s linear infinite;
+}
+.profile img{
+ width:100%;height:100%;
+ border-radius:50%;
+ object-fit:cover;
+ border:4px solid var(--bg);
+ position:relative;
+ z-index:1;
+}
+@keyframes spin{100%{transform:rotate(360deg)}}
+
+/* Text & Buttons */
+.subtitle{color:#aaa;margin:8px 0 15px;font-size:16px;}
+h1{margin:10px 0 5px;font-size:28px;}
+
+/* Buttons */
+.buttons{
+ display:flex;
+ gap:12px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin:15px 0 10px;
+}
+.btn{
+ padding:12px 24px;
+ border-radius:30px;
+ text-decoration:none;
+ font-weight:600;
+ display:flex;
+ gap:8px;
+ align-items:center;
+ transition:.3s;
+ font-size:15px;
+}
+.btn:hover{transform:translateY(-3px); box-shadow:0 4px 15px rgba(0,255,106,0.3);}
+.whatsapp{background:var(--accent);color:#000;animation:pulse 2s infinite;}
+.email{border:1px solid #444;color:#fff;}
+@keyframes pulse{0%,100%{box-shadow:0 0 8px var(--accent);}50%{box-shadow:0 0 20px var(--accent);}}
+
+.social{
+ display:flex;
+ justify-content:center;
+ gap:16px;
+ margin-top:15px;
+}
+.social a{
+ width:44px;height:44px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#111;
+ border:1px solid #333;
+ color:var(--accent);
+ font-size:18px;
+ transition:.3s;
+}
+.social a:hover{
+ background:var(--accent);
+ color:#000;
+ transform:scale(1.15);
+}
+
+/* Hero overlay - scale on desktop */
+.hero::after{
+ content:"DESIGNER";
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ font-size:clamp(60px, 12vw, 140px);
+ font-weight:900;
+ color:rgba(0,255,106,0.04);
+ letter-spacing:clamp(8px, 2vw, 15px);
+ white-space:nowrap;
+ pointer-events:none;
+}
+
+/* Floating circle - bigger on desktop */
+.hero::before{
+ content:"";
+ position:absolute;
+ width:clamp(300px, 50vw, 600px);
+ height:clamp(300px, 50vw, 600px);
+ background:rgba(0,255,106,0.015);
+ border-radius:50%;
+ top:-15%; left:-15%;
+ animation:moveCircle 25s linear infinite;
+ z-index:0;
+}
+@keyframes moveCircle{
+ 0%{transform:translate(0,0);}
+ 50%{transform:translate(15%,15%);}
+ 100%{transform:translate(0,0);}
+}
+
+/* About / Why */
+.about-box, .why-box{
+ background:linear-gradient(145deg,#111,#0c0c0c);
+ border-radius:16px;
+ padding:25px 20px;
+ text-align:center;
+ color:#ddd;
+ line-height:1.6;
+ box-shadow:0 0 30px rgba(0,255,106,.06);
+ margin-bottom:25px;
+ font-size:15px;
+}
+
+/* Portfolio Grid - responsive columns */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:16px;
+ margin-bottom:25px;
+}
+.grid img{
+ width:100%;
+ aspect-ratio:16/9;
+ object-fit:cover;
+ border-radius:12px;
+ transition:.4s;
+}
+.grid img:hover{
+ transform:scale(1.06) rotate(-1.5deg);
+ box-shadow:0 0 25px rgba(0,255,106,.45);
+ cursor:pointer;
+}
+
+/* Reviews */
+.review-grid{
+ display:grid;
+ gap:16px;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ margin-bottom:20px;
+}
+.review{
+ background:var(--card);
+ padding:16px;
+ border-radius:12px;
+ border-left:4px solid var(--accent);
+}
+.review p{color:#ccc;font-size:14px;}
+.review h4{margin-top:8px;color:var(--accent);font-size:13px;}
+
+/* Review Form */
+.review-form{
+ max-width:480px;
+ margin:0 auto 40px;
+ background:var(--card);
+ padding:20px;
+ border-radius:12px;
+}
+.review-form input,
+.review-form textarea{
+ width:100%;
+ padding:10px;
+ background:#0b0b0b;
+ border:1px solid #444;
+ border-radius:6px;
+ color:#fff;
+ margin-bottom:12px;
+ font-size:15px;
+}
+.review-form button{
+ width:100%;
+ padding:12px;
+ background:var(--accent);
+ color:#000;
+ border:none;
+ border-radius:30px;
+ font-weight:700;
+ cursor:pointer;
+ font-size:15px;
+ transition:.3s;
+}
+.review-form button:hover{transform:scale(1.02);}
+
+/* Popup */
+.popup{
+ position:fixed;
+ bottom:20px;
+ left:20px;
+ background:#111;
+ padding:10px 16px;
+ border-left:4px solid var(--accent);
+ border-radius:8px;
+ display:none;
+ font-size:14px;
+ z-index:99;
+ box-shadow:0 4px 15px rgba(0,0,0,0.6);
+}
+
+/* Footer */
+footer{
+ text-align:center;
+ padding:25px 15px;
+ color:#888;
+ font-size:13px;
+ margin-top:30px;
+}
+
+/* Desktop improvements */
+@media (min-width: 768px) {
+  section { padding: 60px 20px; }
+  .hero { padding: 80px 30px 60px; }
+  .container { max-width: 1200px; padding: 0 30px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 32px; margin-bottom: 30px; }
+  .profile { width: 160px; height: 160px; margin-bottom: 30px; }
+  .subtitle { font-size: 18px; }
+  .btn { padding: 14px 28px; font-size: 16px; }
+  .social a { width: 50px; height: 50px; font-size: 20px; }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .review-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .about-box, .why-box { padding: 30px 40px; font-size: 16px; }
+}
+
+/* Mobile fine-tuning */
+@media (max-width: 500px) {
+  section { padding: 30px 12px; }
+  .hero { padding: 40px 12px 30px; }
+  .profile { width: 110px; height: 110px; }
+  h1 { font-size: 24px; }
+  .subtitle { font-size: 14px; }
+  .btn { padding: 10px 20px; font-size: 14px; }
+  .grid img, .review-grid .review { border-radius: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-inner">
+  <div class="profile">
+   <img src="https://i.ibb.co/TDTGPp6x/profile.jpg" alt="Bibidh Profile">
+  </div>
+  <h1>Bibidh Bhandara</h1>
+  <p class="subtitle">High-CTR YouTube Thumbnail Designer</p>
+
+  <div class="buttons">
+   <a class="btn whatsapp" href="https://wa.me/9779767253742?text=Hi%20I%20need%20thumbnail%20design" target="_blank">
+    <i class="fab fa-whatsapp"></i> WhatsApp
+   </a>
+   <a class="btn email" href="mailto:bibidhbhandaraxettri@gmail.com">
+    <i class="fas fa-envelope"></i> Email
+   </a>
+  </div>
+
+  <div class="social">
+   <a href="https://www.facebook.com/share/1C28rTxBJb/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+   <a href="https://www.instagram.com/golu_bbe_1" target="_blank"><i class="fab fa-instagram"></i></a>
+   <a href="https://www.tiktok.com/@melody_golu" target="_blank"><i class="fab fa-tiktok"></i></a>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+ <h2>About Me</h2>
+ <div class="container">
+  <div class="about-box">
+   Hi! I’m <b>Bibidh Bhandara</b>, a professional YouTube thumbnail designer. 🎨<br><br>
+   I create high-CTR thumbnails that grab attention, increase views, and boost clicks. Gaming, vlog, or shorts – every thumbnail is <b>eye-catching & premium</b>.<br><br>
+   <b>Highlights:</b> 100+ thumbnails designed ✨ | CTR increased 2x for clients 🚀<br>
+   <i>Your channel deserves to stand out!</i>
+  </div>
+ </div>
+</section>
+
+<!-- WHY CHOOSE ME -->
+<section>
+ <h2>Why Choose Me</h2>
+ <div class="container why-box">
+  <p><i class="fas fa-bolt" style="color:var(--accent)"></i> High CTR designs</p>
+  <p><i class="fas fa-clock" style="color:var(--accent)"></i> Fast delivery</p>
+  <p><i class="fas fa-star" style="color:var(--accent)"></i> Premium quality</p>
+  <p><i class="fas fa-smile" style="color:var(--accent)"></i> Client satisfaction</p>
+ </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section>
+ <h2>Thumbnail Portfolio</h2>
+ <div class="container grid" id="thumbnailGrid">
+  <img src="https://i.ibb.co/XxgDTbkG/thumb1.jpg">
+  <img src="https://i.ibb.co/WpfvLdWk/thumb2.jpg">
+  <img src="https://i.ibb.co/0pvScQwD/thumb3.jpg">
+  <img src="https://i.ibb.co/xqk0FcpQ/thumb4.jpg">
+  <img src="https://i.ibb.co/Q7VYxQt7/thumb5.jpg">
+  <img src="https://i.ibb.co/qY33j0tX/thumb6.jpg">
+  <img src="https://i.ibb.co/SDbNjz0D/thumb7.jpg">
+  <img src="https://i.ibb.co/97ggqFw/thumb8.jpg">
+ </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section style="text-align:center;">
+ <h2>Want Your Channel to Stand Out?</h2>
+ <a class="btn whatsapp" href="https://wa.me/9779767253742?text=Hi%20I%20need%20a%20thumbnail%20design" target="_blank">
+   <i class="fab fa-whatsapp"></i> Contact Me on WhatsApp
+ </a>
+</section>
+
+<!-- REVIEWS -->
+<section>
+ <h2>Customer Reviews</h2>
+ <div class="container review-grid" id="reviewList">
+  <div class="review"><p>CTR increased within days 🔥</p><h4>— Aman <i class="fas fa-check-circle"></i></h4></div>
+  <div class="review"><p>Very professional & fast delivery</p><h4>— Rahul <i class="fas fa-check-circle"></i></h4></div>
+  <div class="review"><p>Click-through rate doubled in a week!</p><h4>— Kunal <i class="fas fa-check-circle"></i></h4></div>
+  <div class="review"><p>Thumbnails look super premium 💯</p><h4>— Suresh <i class="fas fa-check-circle"></i></h4></div>
+ </div>
+
+ <div class="review-form">
+  <input id="name" placeholder="Your Name">
+  <textarea id="msg" rows="4" placeholder="Your Review"></textarea>
+  <button onclick="addReview()">Submit Review</button>
+ </div>
+</section>
+
+<footer>
+ © 2026 Bibidh Bhandara • Thumbnail Designer
+</footer>
+
+<div class="popup" id="popup">⭐ Rohan – Views doubled!</div>
+
+<script type="module">
+  // Firebase script remains the same as before
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCvi6Z5vwVbOIMyPeoUVdYFA0hi0KJ6B98",
+    authDomain: "bibidh-thumbnail-reviews.firebaseapp.com",
+    projectId: "bibidh-thumbnail-reviews",
+    storageBucket: "bibidh-thumbnail-reviews.firebasestorage.app",
+    messagingSenderId: "897794898330",
+    appId: "1:897794898330:web:26b4ce92bd9d7167732223"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.addReview = async function(){
+    const name = document.getElementById("name").value.trim();
+    const msg  = document.getElementById("msg").value.trim();
+    if(!name || !msg) return alert("Please fill both fields");
+
+    await addDoc(collection(db,"reviews"),{
+      name:name,
+      message:msg,
+      time: Date.now()
+    });
+
+    document.getElementById("name").value="";
+    document.getElementById("msg").value="";
+  }
+
+  const reviewList = document.getElementById("reviewList");
+  const q = query(collection(db,"reviews"), orderBy("time","desc"));
+
+  onSnapshot(q, (snapshot)=>{
+    reviewList.innerHTML = "";
+    reviewList.innerHTML += `<div class="review"><p>CTR increased within days 🔥</p><h4>— Aman <i class="fas fa-check-circle"></i></h4></div>`;
+    reviewList.innerHTML += `<div class="review"><p>Very professional & fast delivery</p><h4>— Rahul <i class="fas fa-check-circle"></i></h4></div>`;
+    reviewList.innerHTML += `<div class="review"><p>Click-through rate doubled in a week!</p><h4>— Kunal <i class="fas fa-check-circle"></i></h4></div>`;
+    reviewList.innerHTML += `<div class="review"><p>Thumbnails look super premium 💯</p><h4>— Suresh <i class="fas fa-check-circle"></i></h4></div>`;
+
+    snapshot.forEach(doc=>{
+      const r=doc.data();
+      reviewList.innerHTML += `<div class="review"><p>${r.message}</p><h4>— ${r.name} <i class="fas fa-check-circle"></i></h4></div>`;
+    });
+  });
+
+  const popup = document.getElementById("popup");
+  const texts = [
+    "⭐ Kunal – Insane thumbnail quality!",
+    "⭐ Suresh – Channel looks premium now",
+    "⭐ Aman – Clicks boosted fast 🔥"
+  ];
+  setInterval(()=>{
+    popup.innerText = texts[Math.floor(Math.random()*texts.length)];
+    popup.style.display="block";
+    setTimeout(()=>popup.style.display="none",4000);
+  },9000);
+</script>
+
+</body>
+</html>
